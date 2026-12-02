@@ -1,0 +1,22 @@
+{
+  "id": "plane-preview",
+  "name": "Plane Work Item Previews",
+  "description": "Show shared work item cards when people post Plane links in selected channels.",
+  "version": "0.1.0",
+  "min_server_version": "12.0.0",
+  "server": {
+    "executables": {
+      "linux-amd64": "server/plugin-linux-amd64",
+      "linux-arm64": "server/plugin-linux-arm64"
+    }
+  },
+  "settings_schema": {
+    "header": "Everyone with access to a selected channel can see the shared cards. Give the preview account guest access only to projects that may be shared there.",
+    "settings": [
+      {"key":"PlaneURL","display_name":"Plane URL","type":"text","help_text":"HTTPS origin of your Plane instance, for example https://plane.example.org."},
+      {"key":"Workspace","display_name":"Workspace slug","type":"text","help_text":"Workspace segment of the Plane links."},
+      {"key":"APIKey","display_name":"Plane API key","type":"text","secret":true,"help_text":"API key for a dedicated Plane account with guest project memberships."},
+      {"key":"ChannelIDs","display_name":"Allowed channel IDs","type":"longtext","help_text":"Comma- or whitespace-separated Mattermost channel IDs. An empty list disables previews."}
+    ]
+  }
+}
