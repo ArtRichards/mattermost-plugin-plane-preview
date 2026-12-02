@@ -1,12 +1,17 @@
-# Plane Work Item Previews for Mattermost
+# Plane Work Item Previews for Mattermost (beta)
 
 Paste a Plane work item link into a configured Mattermost channel to show its key, title, status, priority, and assignees beneath the message. The title opens the ticket in Plane.
 
-The server looks up the ticket using a shared Plane account and saves a snapshot as a native Mattermost attachment. Everyone who can read the message can read the snapshot, including people who join the channel later. Updating a ticket in Plane does not refresh older posts. Editing the message fetches its previews again, and removing the link removes its card.
+> [!WARNING]
+> **This beta has no per-user Plane permission checks.** Anyone who can post in an enabled channel can preview a ticket the shared Plane account can read, even if the person posting the link cannot open that ticket in Plane. Everyone who can read the Mattermost post can see the card, including future channel members and people without a Plane account.
+
+Enable the plugin only in channels whose members may see details from every project the shared account can read. Opening the ticket itself still requires access in Plane.
+
+Mattermost saves each card with the post. Revoking Plane access or changing the ticket leaves previously posted details visible. Editing the message text fetches its previews again, and removing the link from the message removes its card while the plugin is enabled.
 
 ## Install
 
-1. Build the bundle or obtain it from your release distributor.
+1. Download the bundle from the [GitHub beta release](https://github.com/ArtRichards/mattermost-plugin-plane-preview/releases/tag/v0.1.0) or build it from source.
 2. Open **System Console → Plugin Management**, upload `plane-preview-0.1.0.tar.gz`, and enable **Plane Work Item Previews**.
 3. In Plane, give a dedicated account guest membership in each project whose ticket details may appear in chat. Generate an API key for that account.
 4. Open **System Console → Plugins → Plane Work Item Previews**, enter the settings below, and save.
